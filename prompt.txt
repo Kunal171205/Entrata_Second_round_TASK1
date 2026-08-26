@@ -1,0 +1,79 @@
+#Initial Prompt :
+# Habit Tracker — Build Prompt (Clean Architecture / OOP)
+
+## PROJECT
+Build a **web app** called **Habit Tracker**.
+Tech stack: **React 18 + Vite + Tailwind CSS**, plain JS **classes** for all domain/business logic, **localStorage** as the only persistence layer (no backend).
+
+**Architecture: Clean Architecture, 4 layers, strict OOP modular design**
+- `domain/` — entities & rules only: `Habit`, `Completion`, `StreakCalculator`
+- `application/` — use-cases: `HabitService` (add / edit / complete / archive / reset)
+- `infrastructure/` — `LocalStorageHabitRepository` implementing a `HabitRepository` interface — **this is the database boundary**
+- `presentation/` — React components + hooks only; **no business logic allowed here**
+
+Dependency direction: `presentation → application → domain ← infrastructure` (domain has zero outward dependencies).
+
+**Required deliverable: a clean architecture diagram (Mermaid or ASCII) showing these 4 layers and the dependency direction, placed before the code.**
+
+Structure (multi-file):
+```
+habit-tracker/
+├── index.html
+├── package.json / vite.config.js / tailwind.config.js
+└── src/
+    ├── domain/
+    │   ├── Habit.js
+    │   ├── Completion.js
+    │   └── StreakCalculator.js
+    ├── application/
+    │   └── HabitService.js
+    ├── infrastructure/
+    │   ├── HabitRepository.js          (interface)
+    │   └── LocalStorageHabitRepository.js
+    ├── presentation/
+    │   ├── components/ (HabitCard.jsx, HabitForm.jsx, StreakBadge.jsx, WeeklyView.jsx)
+    │   └── hooks/useHabits.js
+    ├── App.jsx
+    └── main.jsx
+```
+
+## SCOPE
+Must-have (priority order): add habit (name, frequency daily/weekly, optional notes) → one-tap complete today → streak calc (current + longest) → weekly view (last 7 days/habit) → edit habit → archive/reset habit → persist via repository across refresh → responsive (phone + desktop).
+
+Out of scope: real push notifications, auth, backend/sync, charting libs, dark mode.
+
+Definition of done: add → complete across days → correct streak → refresh → identical state, on mobile + desktop widths.
+
+## DATA MODEL (Domain Classes = the schema)
+- `Habit`: id, name, frequency ("daily"|"weekly"), targetPerWeek?, notes?, createdAt, archived
+- `Completion`: id, habitId, date (YYYY-MM-DD), completed
+- Relationship: `Habit` 1—* `Completion`
+
+`HabitRepository` (interface): `getAll()`, `save(habit)`, `delete(id)`, `getCompletions(habitId)`, `setCompletion(habitId, date, completed)`
+`LocalStorageHabitRepository`: implements it, JSON-serialized under fixed keys `habits` / `completions` — one clear, swappable persistence boundary.
+
+Business rules:
+- Empty name rejected, no crash
+- Toggling same day twice = uncompletes it (no double count)
+- Daily streak = consecutive completed days ending today/last completion; any gap resets to 0
+- Weekly streak = consecutive weeks meeting `targetPerWeek`
+- Archive keeps history; reset clears only that habit's completions
+- Missing/empty localStorage → empty state, not an error
+
+## INTERFACE
+UI: header + Add Habit button; habit cards (name, streak badge, 7-day dot strip, complete-today tap target); Add/Edit form (modal/sheet); overflow menu (Edit / Archive / Reset); weekly summary panel.
+Style: minimal, one accent color, rounded cards, ≥44px tap targets. Tailwind only, no component kit.
+
+## CONSTRAINTS
+Libraries: react, react-dom, vite, tailwindcss; `crypto.randomUUID()` for ids.
+Banned: backend framework, Redux, charting libraries.
+Auth: none. Scale: none specific. Deploy: local (`npm run dev`), buildable for static hosting.
+No placeholders/TODOs/stubs — fully working code only.
+**Enforce the layer boundary: presentation layer contains zero business logic.**
+
+## OUTPUT FORMAT
+Deliver as: downloadable files, with the clean architecture diagram first, then code.
+Alongside code: brief setup instructions only — nothing else.
+
+## AMBIGUITY HANDLING
+Make the most reasonable assumption and proceed.
