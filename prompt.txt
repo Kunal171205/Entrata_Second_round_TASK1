@@ -104,3 +104,5 @@ Use Mermaid graph TD (or flowchart TD) syntax so it renders directly
 CONSTRAINTS
 One diagram only, no extra commentary
 Match class/file names exactly as in the pasted code
+
+
