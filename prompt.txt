@@ -106,3 +106,16 @@ One diagram only, no extra commentary
 Match class/file names exactly as in the pasted code
 
 
+FINAL ONE:
+# Documentation Prompt — Habit Tracker
+
+## TASK
+Generate a polished `README.md` for this Habit Tracker project (React + Vite + Tailwind, Clean Architecture
+## REQUIREMENTS
+Include, in order: title + tagline, features list, tech stack table, architecture explanation (4 layers + dependency direction) with an image placeholder for a diagram I'll add later, folder structure tree, data model tables (Habit, Completion, HabitRepository), a screenshots section with placeholders (desktop list, add/edit form, mobile list, weekly summary), setup instructions, business rules/edge cases.
+## CONSTRAINTS
+- One file: `README.md`
+- Only document what's in the pasted code — no invented features
+- Use real relative image paths (`./docs/architecture-diagram.png`, `./screenshots/...png`)
+- Tables/lists over prose
+
