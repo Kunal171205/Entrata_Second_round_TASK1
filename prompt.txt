@@ -2,18 +2,18 @@
 # Habit Tracker — Build Prompt (Clean Architecture / OOP)
 
 ## PROJECT
-Build a **web app** called **Habit Tracker**.
-Tech stack: **React 18 + Vite + Tailwind CSS**, plain JS **classes** for all domain/business logic, **localStorage** as the only persistence layer (no backend).
+Build a web app called Habit Tracker.
+Tech stack: React 18 + Vite + Tailwind CSS, plain JS classes for all domain/business logic, localStorage as the only persistence layer (no backend).
 
-**Architecture: Clean Architecture, 4 layers, strict OOP modular design**
-- `domain/` — entities & rules only: `Habit`, `Completion`, `StreakCalculator`
-- `application/` — use-cases: `HabitService` (add / edit / complete / archive / reset)
-- `infrastructure/` — `LocalStorageHabitRepository` implementing a `HabitRepository` interface — **this is the database boundary**
-- `presentation/` — React components + hooks only; **no business logic allowed here**
+Architecture: Clean Architecture, 4 layers, strict OOP modular design
+- domain/ — entities & rules only: Habit, Completion, StreakCalculator
+- application/ — use-cases: HabitService (add / edit / complete / archive / reset)
+- infrastructure/ — LocalStorageHabitRepository implementing a HabitRepository interface — this is the database boundary
+- presentation/ — React components + hooks only; no business logic allowed here
 
-Dependency direction: `presentation → application → domain ← infrastructure` (domain has zero outward dependencies).
+Dependency direction: presentation → application → domain ← infrastructure (domain has zero outward dependencies).
 
-**Required deliverable: a clean architecture diagram (Mermaid or ASCII) showing these 4 layers and the dependency direction, placed before the code.**
+Required deliverable: a clean architecture diagram (Mermaid or ASCII) showing these 4 layers and the dependency direction, placed before the code.
 
 Structure (multi-file):
 ```
@@ -44,14 +44,6 @@ Out of scope: real push notifications, auth, backend/sync, charting libs, dark m
 
 Definition of done: add → complete across days → correct streak → refresh → identical state, on mobile + desktop widths.
 
-## DATA MODEL (Domain Classes = the schema)
-- `Habit`: id, name, frequency ("daily"|"weekly"), targetPerWeek?, notes?, createdAt, archived
-- `Completion`: id, habitId, date (YYYY-MM-DD), completed
-- Relationship: `Habit` 1—* `Completion`
-
-`HabitRepository` (interface): `getAll()`, `save(habit)`, `delete(id)`, `getCompletions(habitId)`, `setCompletion(habitId, date, completed)`
-`LocalStorageHabitRepository`: implements it, JSON-serialized under fixed keys `habits` / `completions` — one clear, swappable persistence boundary.
-
 Business rules:
 - Empty name rejected, no crash
 - Toggling same day twice = uncompletes it (no double count)
@@ -65,11 +57,9 @@ UI: header + Add Habit button; habit cards (name, streak badge, 7-day dot strip,
 Style: minimal, one accent color, rounded cards, ≥44px tap targets. Tailwind only, no component kit.
 
 ## CONSTRAINTS
-Libraries: react, react-dom, vite, tailwindcss; `crypto.randomUUID()` for ids.
-Banned: backend framework, Redux, charting libraries.
 Auth: none. Scale: none specific. Deploy: local (`npm run dev`), buildable for static hosting.
 No placeholders/TODOs/stubs — fully working code only.
-**Enforce the layer boundary: presentation layer contains zero business logic.**
+Enforce the layer boundary: presentation layer contains zero business logic.
 
 ## OUTPUT FORMAT
 Deliver as: downloadable files, with the clean architecture diagram first, then code.
