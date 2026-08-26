@@ -8,8 +8,9 @@
  * React error #31 (objects as React children). Arrays use explicit map() with null guard.
  */
 
-import { html } from 'htm/react';
-import { useState, useEffect, useCallback, useRef } from 'react';
+import { createElement, useState, useEffect, useCallback, useRef } from 'react';
+import htm from 'https://esm.sh/htm@3.1.1';
+const html = htm.bind(createElement);
 import { createRoot } from 'react-dom/client';
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -130,17 +131,17 @@ function StreakBadge({ current, longest, frequency }) {
   const empty = current === 0;
   const unit = frequency === 'daily' ? 'd' : 'wk';
   return html`
-    <div class="flex items-center gap-3">
+    <div className="flex items-center gap-3">
       <div
-        class=${`flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold transition-all
+        className=${`flex items-center gap-1.5 px-3 py-1 rounded-full text-sm font-semibold transition-all
           ${empty ? 'bg-gray-100 text-gray-400' : 'bg-indigo-100 text-indigo-700'}`}
         title=${'Current streak: ' + current + ' ' + (frequency === 'daily' ? 'day(s)' : 'week(s)')}>
-        <span class="text-base">🔥</span>
+        <span className="text-base">🔥</span>
         <span>${current}</span>
-        <span class="text-xs font-normal opacity-70">${unit}</span>
+        <span className="text-xs font-normal opacity-70">${unit}</span>
       </div>
       ${longest > 0 ? html`
-        <div class="flex items-center gap-1 text-xs text-gray-400" title=${'Longest: ' + longest}>
+        <div className="flex items-center gap-1 text-xs text-gray-400" title=${'Longest: ' + longest}>
           <span>🏆</span>
           <span>${longest}</span>
         </div>
@@ -157,15 +158,15 @@ const DAY_LABELS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
 function WeeklyView({ weekDots }) {
   const todayDate = weekDots.length > 0 ? weekDots[weekDots.length - 1].date : '';
   return html`
-    <div class="flex items-end gap-1.5" aria-label="Last 7 days">
+    <div className="flex items-end gap-1.5" aria-label="Last 7 days">
       ${weekDots.map(({ date, completed }) => {
         const d = new Date(date + 'T00:00:00');
         const label = DAY_LABELS[d.getDay()];
         const isToday = date === todayDate;
         return html`
-          <div key=${date} class="flex flex-col items-center gap-1">
+          <div key=${date} className="flex flex-col items-center gap-1">
             <div
-              class=${`w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all duration-300
+              className=${`w-7 h-7 rounded-full border-2 flex items-center justify-center transition-all duration-300
                 ${completed
                   ? 'bg-indigo-500 border-indigo-500 shadow-sm'
                   : isToday
@@ -173,12 +174,12 @@ function WeeklyView({ weekDots }) {
                   : 'border-gray-200 bg-gray-50'}`}
               title=${date + ': ' + (completed ? 'Done' : 'Not done')}>
               ${completed ? html`
-                <svg class="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="3">
-                  <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+                <svg className="w-3.5 h-3.5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="3">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
                 </svg>
               ` : null}
             </div>
-            <span class=${`text-[10px] font-medium ${isToday ? 'text-indigo-500' : 'text-gray-400'}`}>
+            <span className=${`text-[10px] font-medium ${isToday ? 'text-indigo-500' : 'text-gray-400'}`}>
               ${label}
             </span>
           </div>
@@ -204,47 +205,47 @@ function OverflowMenu({ archived, onEdit, onArchive, onUnarchive, onReset, onDel
   const act = (fn) => () => { setOpen(false); fn(); };
 
   return html`
-    <div class="relative" ref=${ref}>
+    <div className="relative" ref=${ref}>
       <button
         onClick=${() => setOpen(v => !v)}
-        class="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors"
+        className="w-9 h-9 flex items-center justify-center rounded-xl text-gray-400 hover:bg-gray-100 hover:text-gray-700 transition-colors"
         aria-label="More options">
-        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+        <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
           <path d="M10 6a2 2 0 110-4 2 2 0 010 4zM10 12a2 2 0 110-4 2 2 0 010 4zM10 18a2 2 0 110-4 2 2 0 010 4z"/>
         </svg>
       </button>
 
       ${open ? html`
-        <div class="absolute right-0 top-full mt-1 w-48 bg-white rounded-xl shadow-xl border border-gray-100 z-20 overflow-hidden">
+        <div className="absolute right-0 top-full mt-1 w-48 bg-white rounded-xl shadow-xl border border-gray-100 z-20 overflow-hidden">
           ${!archived ? html`
             <button
               onClick=${act(onEdit)}
-              class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors text-left">
+              className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors text-left">
               ✏️ Edit
             </button>
           ` : null}
           ${archived ? html`
             <button
               onClick=${act(onUnarchive)}
-              class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors text-left">
+              className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors text-left">
               📂 Unarchive
             </button>
           ` : html`
             <button
               onClick=${act(onArchive)}
-              class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors text-left">
+              className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors text-left">
               🗄️ Archive
             </button>
           `}
           <button
             onClick=${act(onReset)}
-            class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-amber-600 hover:bg-amber-50 transition-colors text-left">
+            className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-amber-600 hover:bg-amber-50 transition-colors text-left">
             🔄 Reset progress
           </button>
-          <div class="border-t border-gray-100"></div>
+          <div className="border-t border-gray-100"></div>
           <button
             onClick=${act(onDelete)}
-            class="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 transition-colors text-left">
+            className="w-full flex items-center gap-2.5 px-4 py-2.5 text-sm font-medium text-red-500 hover:bg-red-50 transition-colors text-left">
             🗑️ Delete
           </button>
         </div>
@@ -269,23 +270,23 @@ function HabitCard({ vm, onComplete, onEdit, onArchive, onUnarchive, onReset, on
   const freqLabel = habit.frequency === 'daily' ? 'Daily' : (habit.target_per_week + 'x/wk');
 
   return html`
-    <article class=${`relative bg-white rounded-2xl border shadow-sm transition-all duration-300
+    <article className=${`relative bg-white rounded-2xl border shadow-sm transition-all duration-300
       ${habit.archived ? 'opacity-60 border-gray-200' : 'border-gray-100 hover:shadow-lg hover:-translate-y-0.5'}
       ${bouncing ? 'scale-[0.97]' : ''}`}>
 
-      <div class="flex items-start justify-between px-5 pt-5 pb-3">
-        <div class="flex-1 min-w-0 pr-2">
-          <div class="flex items-center gap-2 flex-wrap">
-            <h3 class="text-base font-bold text-gray-900">${habit.name}</h3>
-            <span class=${`shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full
+      <div className="flex items-start justify-between px-5 pt-5 pb-3">
+        <div className="flex-1 min-w-0 pr-2">
+          <div className="flex items-center gap-2 flex-wrap">
+            <h3 className="text-base font-bold text-gray-900">${habit.name}</h3>
+            <span className=${`shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full
               ${habit.frequency === 'daily' ? 'bg-blue-50 text-blue-600' : 'bg-purple-50 text-purple-600'}`}>
               ${freqLabel}
             </span>
             ${habit.archived ? html`
-              <span class="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">Archived</span>
+              <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-gray-100 text-gray-500">Archived</span>
             ` : null}
           </div>
-          ${habit.notes ? html`<p class="text-xs text-gray-400 mt-0.5 truncate">${habit.notes}</p>` : null}
+          ${habit.notes ? html`<p className="text-xs text-gray-400 mt-0.5 truncate">${habit.notes}</p>` : null}
         </div>
 
         <${OverflowMenu}
@@ -298,31 +299,31 @@ function HabitCard({ vm, onComplete, onEdit, onArchive, onUnarchive, onReset, on
         />
       </div>
 
-      <div class="px-5 pb-3">
+      <div className="px-5 pb-3">
         <${StreakBadge} current=${current_streak} longest=${longest_streak} frequency=${habit.frequency} />
       </div>
 
-      <div class="px-5 pb-4">
+      <div className="px-5 pb-4">
         <${WeeklyView} weekDots=${week_dots} />
       </div>
 
       ${!habit.archived ? html`
-        <div class="px-5 pb-5">
+        <div className="px-5 pb-5">
           <button
             onClick=${handleComplete}
-            class=${`w-full min-h-[44px] rounded-xl font-semibold text-sm transition-all duration-200
+            className=${`w-full min-h-[44px] rounded-xl font-semibold text-sm transition-all duration-200
               flex items-center justify-center gap-2
               ${today_completed
                 ? 'bg-indigo-50 text-indigo-600 border-2 border-indigo-200 hover:bg-indigo-100'
                 : 'bg-indigo-500 text-white hover:bg-indigo-600 active:scale-95 shadow-sm'}`}
             aria-label=${today_completed ? 'Mark as not done today' : 'Mark as done today'}>
             ${today_completed ? html`
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/>
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+                <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7"/>
               </svg>
               Done today
             ` : html`
-              <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
                 <circle cx="12" cy="12" r="9"/>
               </svg>
               Mark complete
@@ -361,23 +362,23 @@ function HabitForm({ initial, onSubmit, onCancel, isEdit }) {
 
   return html`
     <div
-      class="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm p-4"
       onClick=${(e) => { if (e.target === e.currentTarget) onCancel(); }}
       role="dialog" aria-modal="true">
 
-      <div class="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
-        <div class="px-6 pt-6 pb-4 border-b border-gray-100 flex items-center justify-between">
+      <div className="w-full max-w-md bg-white rounded-2xl shadow-2xl overflow-hidden">
+        <div className="px-6 pt-6 pb-4 border-b border-gray-100 flex items-center justify-between">
           <div>
-            <h2 class="text-xl font-bold text-gray-900">${isEdit ? 'Edit Habit' : 'New Habit'}</h2>
-            <p class="text-sm text-gray-500 mt-0.5">${isEdit ? 'Update your habit.' : 'Add a habit to track daily or weekly.'}</p>
+            <h2 className="text-xl font-bold text-gray-900">${isEdit ? 'Edit Habit' : 'New Habit'}</h2>
+            <p className="text-sm text-gray-500 mt-0.5">${isEdit ? 'Update your habit.' : 'Add a habit to track daily or weekly.'}</p>
           </div>
-          <button onClick=${onCancel} class="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 transition-colors text-xl">×</button>
+          <button onClick=${onCancel} className="w-8 h-8 flex items-center justify-center rounded-lg text-gray-400 hover:bg-gray-100 transition-colors text-xl">×</button>
         </div>
 
-        <form onSubmit=${handleSubmit} class="px-6 pt-5 pb-6 space-y-5" novalidate>
+        <form onSubmit=${handleSubmit} className="px-6 pt-5 pb-6 space-y-5" noValidate>
           <div>
-            <label for="habit-name" class="block text-sm font-semibold text-gray-700 mb-1.5">
-              Habit name <span class="text-red-500">*</span>
+            <label htmlFor="habit-name" className="block text-sm font-semibold text-gray-700 mb-1.5">
+              Habit name <span className="text-red-500">*</span>
             </label>
             <input
               ref=${nameRef}
@@ -386,21 +387,21 @@ function HabitForm({ initial, onSubmit, onCancel, isEdit }) {
               value=${name}
               onInput=${e => { setName(e.target.value); setError(''); }}
               placeholder="e.g. Morning run, Read 20 pages..."
-              maxlength="80"
-              class=${`w-full px-4 py-3 rounded-xl border text-gray-900 placeholder-gray-400 text-sm
+              maxLength="80"
+              className=${`w-full px-4 py-3 rounded-xl border text-gray-900 placeholder-gray-400 text-sm
                 focus:outline-none focus:ring-2 focus:ring-indigo-400 focus:border-transparent transition
                 ${error ? 'border-red-400 bg-red-50' : 'border-gray-200 bg-gray-50'}`}
             />
-            ${error ? html`<p class="mt-1.5 text-xs text-red-500 font-medium">${error}</p>` : null}
+            ${error ? html`<p className="mt-1.5 text-xs text-red-500 font-medium">${error}</p>` : null}
           </div>
 
           <div>
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Frequency</label>
-            <div class="flex gap-3">
+            <label className="block text-sm font-semibold text-gray-700 mb-2">Frequency</label>
+            <div className="flex gap-3">
               ${['daily', 'weekly'].map(f => html`
                 <button key=${f} type="button"
                   onClick=${() => setFrequency(f)}
-                  class=${`flex-1 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all
+                  className=${`flex-1 py-2.5 rounded-xl text-sm font-semibold border-2 transition-all
                     ${frequency === f
                       ? 'bg-indigo-500 border-indigo-500 text-white shadow-sm'
                       : 'bg-white border-gray-200 text-gray-600 hover:border-indigo-300'}`}>
@@ -412,40 +413,40 @@ function HabitForm({ initial, onSubmit, onCancel, isEdit }) {
 
           ${frequency === 'weekly' ? html`
             <div>
-              <label for="target-week" class="block text-sm font-semibold text-gray-700 mb-1.5">
+              <label htmlFor="target-week" className="block text-sm font-semibold text-gray-700 mb-1.5">
                 Target per week
               </label>
-              <div class="flex items-center gap-3">
+              <div className="flex items-center gap-3">
                 <input id="target-week" type="range" min="1" max="7"
                   value=${targetPerWeek}
                   onInput=${e => setTargetPerWeek(e.target.value)}
-                  class="flex-1" />
-                <span class="w-12 text-center text-indigo-600 font-bold text-lg">${targetPerWeek}x</span>
+                  className="flex-1" />
+                <span className="w-12 text-center text-indigo-600 font-bold text-lg">${targetPerWeek}x</span>
               </div>
-              <p class="mt-1 text-xs text-gray-400">Completions per week to maintain streak</p>
+              <p className="mt-1 text-xs text-gray-400">Completions per week to maintain streak</p>
             </div>
           ` : null}
 
           <div>
-            <label for="habit-notes" class="block text-sm font-semibold text-gray-700 mb-1.5">
-              Notes <span class="text-gray-400 font-normal">(optional)</span>
+            <label htmlFor="habit-notes" className="block text-sm font-semibold text-gray-700 mb-1.5">
+              Notes <span className="text-gray-400 font-normal">(optional)</span>
             </label>
-            <textarea id="habit-notes" rows="2" maxlength="300"
+            <textarea id="habit-notes" rows="2" maxLength="300"
               onInput=${e => setNotes(e.target.value)}
               placeholder="Why does this habit matter to you?"
-              class="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900
+              className="w-full px-4 py-3 rounded-xl border border-gray-200 bg-gray-50 text-gray-900
                 placeholder-gray-400 text-sm resize-none focus:outline-none focus:ring-2
                 focus:ring-indigo-400 focus:border-transparent transition">${notes}</textarea>
           </div>
 
-          <div class="flex gap-3 pt-1">
+          <div className="flex gap-3 pt-1">
             <button type="button" onClick=${onCancel}
-              class="flex-1 py-3 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold
+              className="flex-1 py-3 rounded-xl border-2 border-gray-200 text-gray-600 font-semibold
                 text-sm hover:bg-gray-50 transition-colors min-h-[44px]">
               Cancel
             </button>
             <button type="submit"
-              class="flex-1 py-3 rounded-xl bg-indigo-500 text-white font-semibold text-sm
+              className="flex-1 py-3 rounded-xl bg-indigo-500 text-white font-semibold text-sm
                 hover:bg-indigo-600 active:scale-95 transition-all shadow-sm min-h-[44px]">
               ${isEdit ? 'Save Changes' : 'Add Habit'}
             </button>
@@ -476,21 +477,21 @@ function WeeklySummaryPanel({ habits }) {
   const todayKey = sortedDays[sortedDays.length - 1];
 
   return html`
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-5 mb-6">
-      <div class="flex items-center justify-between mb-4">
-        <h2 class="text-base font-bold text-gray-900">Weekly Summary</h2>
-        <div class="flex items-center gap-2 text-sm">
-          <span class="font-bold text-indigo-600">${completedToday}/${total}</span>
-          <span class="text-gray-400">done today</span>
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm px-6 py-5 mb-6">
+      <div className="flex items-center justify-between mb-4">
+        <h2 className="text-base font-bold text-gray-900">Weekly Summary</h2>
+        <div className="flex items-center gap-2 text-sm">
+          <span className="font-bold text-indigo-600">${completedToday}/${total}</span>
+          <span className="text-gray-400">done today</span>
         </div>
       </div>
 
-      <div class="h-2 bg-gray-100 rounded-full overflow-hidden mb-5">
-        <div class="h-full bg-indigo-500 rounded-full transition-all duration-500"
-             style=${'width: ' + pct + '%'}></div>
+      <div className="h-2 bg-gray-100 rounded-full overflow-hidden mb-5">
+        <div className="h-full bg-indigo-500 rounded-full transition-all duration-500"
+             style=${{ width: pct + '%' }}></div>
       </div>
 
-      <div class="flex gap-1.5 items-end" style="height: 60px;">
+      <div className="flex gap-1.5 items-end" style=${{ height: '60px' }}>
         ${sortedDays.map(date => {
           const count = dayTotals[date];
           const d = new Date(date + 'T00:00:00');
@@ -499,10 +500,10 @@ function WeeklySummaryPanel({ habits }) {
           const isToday = date === todayKey;
           const barHeight = Math.max(4, barPct * 0.44);
           return html`
-            <div key=${date} class="flex-1 flex flex-col items-center gap-1" title=${date + ': ' + count + '/' + total}>
-              <div class="w-full rounded-t-md transition-all duration-300"
-                   style=${'height: ' + barHeight + 'px; background: ' + (isToday ? '#6366f1' : '#c7d2fe') + ';'}></div>
-              <span class=${'text-[9px] font-medium ' + (isToday ? 'text-indigo-500' : 'text-gray-400')}>
+            <div key=${date} className="flex-1 flex flex-col items-center gap-1" title=${date + ': ' + count + '/' + total}>
+              <div className="w-full rounded-t-md transition-all duration-300"
+                   style=${{ height: barHeight + 'px', background: isToday ? '#6366f1' : '#c7d2fe' }}></div>
+              <span className=${'text-[9px] font-medium ' + (isToday ? 'text-indigo-500' : 'text-gray-400')}>
                 ${label}
               </span>
             </div>
@@ -520,7 +521,7 @@ function Toast({ toast }) {
   if (!toast) return null;
   return html`
     <div
-      class=${'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2 ' +
+      className=${'fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-2xl shadow-xl text-sm font-semibold flex items-center gap-2 ' +
         (toast.type === 'error' ? 'bg-red-500 text-white' : 'bg-gray-900 text-white')}
       role="status" aria-live="polite">
       ${toast.msg}
@@ -533,14 +534,14 @@ function Toast({ toast }) {
 // ─────────────────────────────────────────────────────────────────────────────
 function EmptyState({ onAdd }) {
   return html`
-    <div class="flex flex-col items-center justify-center py-20 text-center px-6">
-      <div class="text-6xl mb-4">🌱</div>
-      <h3 class="text-xl font-bold text-gray-700 mb-2">No habits yet</h3>
-      <p class="text-gray-400 text-sm mb-6 max-w-xs">
+    <div className="flex flex-col items-center justify-center py-20 text-center px-6">
+      <div className="text-6xl mb-4">🌱</div>
+      <h3 className="text-xl font-bold text-gray-700 mb-2">No habits yet</h3>
+      <p className="text-gray-400 text-sm mb-6 max-w-xs">
         Start building your routine — add your first habit and watch your streak grow.
       </p>
       <button onClick=${onAdd}
-        class="px-6 py-3 bg-indigo-500 text-white font-semibold rounded-xl hover:bg-indigo-600
+        className="px-6 py-3 bg-indigo-500 text-white font-semibold rounded-xl hover:bg-indigo-600
                transition-colors shadow-sm min-h-[44px]">
         Add your first habit
       </button>
@@ -553,13 +554,13 @@ function EmptyState({ onAdd }) {
 // ─────────────────────────────────────────────────────────────────────────────
 function SkeletonCard() {
   return html`
-    <div class="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 space-y-3">
-      <div class="h-4 bg-gray-200 rounded w-3/5 animate-pulse"></div>
-      <div class="h-3 bg-gray-100 rounded w-2/5 animate-pulse"></div>
-      <div class="flex gap-2 mt-3">
-        ${[0,1,2,3,4,5,6].map(i => html`<div key=${i} class="w-7 h-7 rounded-full bg-gray-100 animate-pulse"></div>`)}
+    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm p-5 space-y-3">
+      <div className="h-4 bg-gray-200 rounded w-3/5 animate-pulse"></div>
+      <div className="h-3 bg-gray-100 rounded w-2/5 animate-pulse"></div>
+      <div className="flex gap-2 mt-3">
+        ${[0,1,2,3,4,5,6].map(i => html`<div key=${i} className="w-7 h-7 rounded-full bg-gray-100 animate-pulse"></div>`)}
       </div>
-      <div class="h-11 bg-gray-100 rounded-xl animate-pulse mt-2"></div>
+      <div className="h-11 bg-gray-100 rounded-xl animate-pulse mt-2"></div>
     </div>
   `;
 }
@@ -570,18 +571,18 @@ function SkeletonCard() {
 function ConfirmDialog({ message, onConfirm, onCancel }) {
   return html`
     <div
-      class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4"
       onClick=${(e) => { if (e.target === e.currentTarget) onCancel(); }}>
-      <div class="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm">
-        <p class="text-gray-800 font-semibold text-center mb-5">${message}</p>
-        <div class="flex gap-3">
+      <div className="bg-white rounded-2xl shadow-2xl p-6 w-full max-w-sm">
+        <p className="text-gray-800 font-semibold text-center mb-5">${message}</p>
+        <div className="flex gap-3">
           <button onClick=${onCancel}
-            class="flex-1 py-2.5 rounded-xl border-2 border-gray-200 text-gray-600
+            className="flex-1 py-2.5 rounded-xl border-2 border-gray-200 text-gray-600
                    font-semibold text-sm hover:bg-gray-50 transition-colors min-h-[44px]">
             Cancel
           </button>
           <button onClick=${onConfirm}
-            class="flex-1 py-2.5 rounded-xl bg-red-500 text-white font-semibold text-sm
+            className="flex-1 py-2.5 rounded-xl bg-red-500 text-white font-semibold text-sm
                    hover:bg-red-600 transition-colors min-h-[44px]">
             Confirm
           </button>
@@ -624,36 +625,36 @@ function App() {
   };
 
   return html`
-    <div class="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-purple-50/20">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-indigo-50/30 to-purple-50/20">
       <!-- Header -->
-      <header class="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-gray-100/80">
-        <div class="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
-          <div class="flex items-center gap-3">
-            <div class="w-8 h-8 bg-indigo-500 rounded-xl flex items-center justify-center shadow-sm">
-              <span class="text-white text-sm font-bold">H</span>
+      <header className="sticky top-0 z-30 backdrop-blur-md bg-white/80 border-b border-gray-100/80">
+        <div className="max-w-3xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 bg-indigo-500 rounded-xl flex items-center justify-center shadow-sm">
+              <span className="text-white text-sm font-bold">H</span>
             </div>
             <div>
-              <h1 class="text-lg font-extrabold text-gray-900 leading-tight">Habit Tracker</h1>
-              <p class="text-[10px] text-gray-400 font-medium -mt-0.5">Build powerful routines</p>
+              <h1 className="text-lg font-extrabold text-gray-900 leading-tight">Habit Tracker</h1>
+              <p className="text-[10px] text-gray-400 font-medium -mt-0.5">Build powerful routines</p>
             </div>
           </div>
           <button onClick=${openAdd} id="add-habit-btn"
-            class="flex items-center gap-2 px-4 py-2 bg-indigo-500 text-white font-semibold
+            className="flex items-center gap-2 px-4 py-2 bg-indigo-500 text-white font-semibold
                    text-sm rounded-xl hover:bg-indigo-600 active:scale-95 transition-all shadow-sm min-h-[44px]">
-            <svg class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5">
-              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/>
+            <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2.5">
+              <path strokeLinecap="round" strokeLinejoin="round" d="M12 4v16m8-8H4"/>
             </svg>
-            <span class="hidden sm:inline">Add Habit</span>
-            <span class="sm:hidden">Add</span>
+            <span className="hidden sm:inline">Add Habit</span>
+            <span className="sm:hidden">Add</span>
           </button>
         </div>
       </header>
 
       <!-- Main -->
-      <main class="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+      <main className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
 
         ${loading ? html`
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             ${[0,1,2,3].map(i => html`<${SkeletonCard} key=${i} />`)}
           </div>
         ` : html`
@@ -663,7 +664,7 @@ function App() {
             ${activeHabits.length === 0 ? html`
               <${EmptyState} onAdd=${openAdd} />
             ` : html`
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 ${activeHabits.map(vm => html`
                   <${HabitCard}
                     key=${vm.habit.id}
@@ -680,18 +681,18 @@ function App() {
             `}
 
             ${archivedHabits.length > 0 ? html`
-              <div class="mt-8">
+              <div className="mt-8">
                 <button onClick=${() => setShowArchived(v => !v)}
-                  class="flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors mb-4 min-h-[44px]">
-                  <svg class=${'w-4 h-4 transition-transform ' + (showArchived ? 'rotate-90' : '')}
-                       fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"/>
+                  className="flex items-center gap-2 text-sm font-semibold text-gray-500 hover:text-gray-700 transition-colors mb-4 min-h-[44px]">
+                  <svg className=${'w-4 h-4 transition-transform ' + (showArchived ? 'rotate-90' : '')}
+                       fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth="2">
+                    <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7"/>
                   </svg>
                   Archived (${archivedHabits.length})
                 </button>
 
                 ${showArchived ? html`
-                  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     ${archivedHabits.map(vm => html`
                       <${HabitCard}
                         key=${vm.habit.id}
