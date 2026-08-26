@@ -77,3 +77,10 @@ Alongside code: brief setup instructions only — nothing else.
 
 ## AMBIGUITY HANDLING
 Make the most reasonable assumption and proceed.
+
+
+
+SECOND PROMPT :
+Thank you the base project but there are some issues in the code which maybe breaks the code. 
+So what actually happens in current code: When the run server get started the web UI get only white screen bcoz of some api is not get connected some ui problem. 
+Your task is to check to whole code find the bug and resolve the issue. Deliverables: The working UI with everything working properly 
