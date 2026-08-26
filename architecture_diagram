@@ -1,0 +1,13 @@
+# Habit Tracker — Clean Architecture Diagram
+
+![Clean Architecture Diagram](C:/Users/user/.gemini/antigravity-ide/brain/85854035-912f-4219-a5ca-583525f39470/clean_architecture_diagram_1787742835531.jpg)
+
+**Dependency Direction:**
+`Presentation → Application → Domain ← Infrastructure`
+
+| Layer | Color | Key Classes |
+|-------|-------|-------------|
+| **Presentation** | 🟣 Indigo | `App`, `HabitCard`, `HabitForm`, `WeeklySummaryPanel`, `StreakBadge`, `WeeklyView`, `OverflowMenu`, `useHabits` |
+| **Application** | 🔵 Teal | `HabitService` — `add()`, `edit()`, `complete()`, `archive()`, `reset()`, `delete()` |
+| **Domain** | 🟢 Green | `Habit`, `Completion`, `StreakCalculator` — **zero outward dependencies** |
+| **Infrastructure** | 🟠 Amber | `HabitRepository` (ABC), `SqliteHabitRepository` |

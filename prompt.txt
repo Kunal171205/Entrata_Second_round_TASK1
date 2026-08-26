@@ -90,4 +90,17 @@ THIRD PROMPT:
 So as the bug is solved. I have one more task for you. 
 Here you have to behave like Quality Engineer/Test Engineer Who check the whole integrity and working on the project and is it deliverable for deployment phase.
 So you have to use the scratchpad and run this project in you scratchpad and check the code 
-First do the unit testing first then do the module testing and after No bugs found. Finally do the overall integrity test. 
+First do the unit testing then do the module testing and after No bugs found. Finally do the overall integrity test. 
+
+
+FOURTH PROMPT:
+Generate a clean architecture diagram (Mermaid) for this Habit Tracker project.
+REQUIREMENTS
+Show all 4 layers as distinct boxes/groups: presentation, application, domain, infrastructure
+List key classes inside each layer's box
+Arrows must show dependency direction only: presentation → application → domain ← infrastructure
+Domain must have zero outgoing arrows (no outward dependencies)
+Use Mermaid graph TD (or flowchart TD) syntax so it renders directly
+CONSTRAINTS
+One diagram only, no extra commentary
+Match class/file names exactly as in the pasted code
